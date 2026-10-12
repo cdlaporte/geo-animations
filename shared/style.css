@@ -1,0 +1,194 @@
+:root {
+  --bg: #eef2f7;
+  --panel: rgba(255, 255, 255, 0.92);
+  --text: #1d2433;
+  --muted: #5b6475;
+  --accent: #2f6fdb;
+  --border: #d5dbe5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+}
+
+/* ---------- Animation pages ---------- */
+
+body.scene-page { overflow: hidden; }
+
+#viewport {
+  position: fixed;
+  inset: 0;
+}
+
+#viewport canvas { display: block; }
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.topbar > * { pointer-events: auto; }
+
+.topbar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  background: var(--panel);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  background: var(--panel);
+  padding: 4px 14px;
+  border-radius: 8px;
+}
+
+.caption {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 32px));
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  text-align: center;
+  z-index: 2;
+  min-height: 3.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controlbar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 12px;
+  z-index: 2;
+}
+
+.controlbar button {
+  font: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.controlbar button:hover { border-color: var(--accent); color: var(--accent); }
+
+.controlbar .play { width: 44px; padding: 6px 0; }
+
+.controlbar input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  height: 24px;
+}
+
+.hint {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 6px 10px;
+  z-index: 2;
+  max-width: 260px;
+}
+
+/* 3D labels (CSS2DRenderer) */
+.label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid currentColor;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+@media (max-width: 600px) {
+  .caption { font-size: 1rem; bottom: 88px; }
+  .hint { display: none; }
+  .topbar h1 { font-size: 1.05rem; }
+  .label { font-size: 0.85rem; }
+}
+
+/* ---------- Landing page ---------- */
+
+.landing {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.landing h1 { font-size: 2.2rem; margin: 0 0 8px; }
+
+.landing > p { color: var(--muted); font-size: 1.1rem; margin: 0 0 32px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: block;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(30, 50, 90, 0.12);
+  border-color: var(--accent);
+}
+
+.card svg { width: 100%; height: auto; margin-bottom: 12px; }
+
+.card h2 { margin: 0 0 6px; font-size: 1.3rem; }
+
+.card p { margin: 0; color: var(--muted); line-height: 1.45; }

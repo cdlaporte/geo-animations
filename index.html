@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometry Animations</title>
+  <link rel="stylesheet" href="shared/style.css">
+</head>
+<body>
+  <main class="landing">
+    <h1>Geometry Animations</h1>
+    <p>Interactive 3D visualizations for geometry class. Scroll or drag the slider to step
+      through each animation forward and back, and drag the scene to look around.</p>
+
+    <div class="cards">
+      <a class="card" href="sas/">
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <polygon points="30,110 210,110 105,25" fill="#8f7be8" fill-opacity="0.18"/>
+          <path d="M30 110 L80 110 A50 50 0 0 0 59.2 69.3 Z" fill="#f2b134"/>
+          <line x1="30" y1="110" x2="210" y2="110" stroke="#2f6fdb" stroke-width="9" stroke-linecap="round"/>
+          <line x1="30" y1="110" x2="105" y2="25" stroke="#1fa37a" stroke-width="9" stroke-linecap="round"/>
+          <line x1="210" y1="110" x2="105" y2="25" stroke="#e0663a" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"/>
+        </svg>
+        <h2>Side-Angle-Side (SAS)</h2>
+        <p>Two sides and the angle between them fix the third side, so only one triangle is possible.</p>
+      </a>
+
+      <a class="card" href="sss/">
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <circle cx="40" cy="110" r="78" fill="none" stroke="#1fa37a" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="200" cy="110" r="96" fill="none" stroke="#e0663a" stroke-width="2" stroke-dasharray="5 5"/>
+          <polygon points="40,110 200,110 108,73" fill="#8f7be8" fill-opacity="0.18"/>
+          <line x1="40" y1="110" x2="200" y2="110" stroke="#2f6fdb" stroke-width="9" stroke-linecap="round"/>
+          <line x1="40" y1="110" x2="108" y2="73" stroke="#1fa37a" stroke-width="9" stroke-linecap="round"/>
+          <line x1="200" y1="110" x2="108" y2="73" stroke="#e0663a" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="108" cy="73" r="6" fill="#d63a5a"/>
+        </svg>
+        <h2>Side-Side-Side (SSS)</h2>
+        <p>Three given sides can close up in only one way, so they make only one triangle.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
