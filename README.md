@@ -8,6 +8,8 @@ landing page, which links to each animation.
 | [Side-Angle-Side](sas/) | A side, an angle, and a second side lock the third side in place: only one triangle. |
 | [Side-Side-Side](sss/) | Three hinged sides can only close up one way: only one triangle. |
 
+There's also a printable [3D transversal diagram](transversal-stl/) with angle wedges (STL files).
+
 ## Using an animation
 
 - **Scroll** over the scene, **drag the slider**, or press **Play** (or the space bar)
