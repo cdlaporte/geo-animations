@@ -6,6 +6,8 @@ wedges (125°) are the other. Each wedge fits snugly into any of the four angles
 of its size, so students can carry one onto another to check corresponding,
 alternate interior, alternate exterior, and vertical angles.
 
+![3D preview](preview_3d.png)
+
 ![Layout](preview.png)
 
 | File | What it is | Size (in) |
@@ -24,6 +26,8 @@ The wedges lie on the table next to the diagram, a little thinner than the bars 
 the lines stand out. They stay inside the diagram's 6" × 4.8" footprint, and no two
 wedges ever collide (there's about 0.6" between the two same-side interior wedges),
 so wedges can sit in any combination of angles at once.
+
+`python3 render_preview.py preview_3d.png` re-renders the 3D preview.
 
 To change the angle, sizes, or clearance (or scale everything with `SCALE`), edit the constants at the top of
 `make_stl.py` and run it:
