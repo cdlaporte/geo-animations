@@ -22,14 +22,15 @@ from shapely.ops import unary_union
 
 IN = 25.4  # mm per inch
 
-LENGTH = 5.0            # parallel lines run the full length
-HEIGHT = 4.0            # transversal is trimmed to this height
-BAR_WIDTH = 0.25
-BAR_THICK = 5 / 16
-LINE_Y = 0.95           # parallel line centers at y = +/-LINE_Y
+SCALE = 1.2             # grows every size below; clearance and engraving stay fixed
+LENGTH = 5.0 * SCALE    # parallel lines run the full length
+HEIGHT = 4.0 * SCALE    # transversal is trimmed to this height
+BAR_WIDTH = 0.25 * SCALE
+BAR_THICK = 5 / 16 * SCALE
+LINE_Y = 0.95 * SCALE   # parallel line centers at y = +/-LINE_Y
 ANGLE_DEG = 55          # acute angle between transversal and parallel lines
-WEDGE_R = 0.75          # small enough that no two wedges ever collide
-WEDGE_THICK = 0.25      # a bit thinner than the bars so the lines stand proud
+WEDGE_R = 0.75 * SCALE  # small enough that no two wedges ever collide
+WEDGE_THICK = 0.25 * SCALE  # a bit thinner than the bars so the lines stand proud
 CLEARANCE = 0.015       # gap between wedge and bar, per side
 CHEVRON_DEPTH = 0.04    # engraved ">" parallel marks
 
@@ -69,14 +70,14 @@ transversal = transversal.intersection(box(-10, -HEIGHT / 2, 10, HEIGHT / 2))
 diagram_2d = unary_union(parallel + [transversal])
 
 
-def chevron(cx, cy, size=0.16, stroke=0.05):
+def chevron(cx, cy, size=0.16 * SCALE, stroke=0.05 * SCALE):
     """A '>' shape centered on (cx, cy), used to mark the lines as parallel."""
     from shapely.geometry import LineString
     pts = [(cx - size / 2, cy + size * 0.6), (cx + size / 2, cy), (cx - size / 2, cy - size * 0.6)]
     return LineString(pts).buffer(stroke / 2, cap_style=2, join_style=2)
 
 
-marks = unary_union([chevron(LENGTH / 2 - 0.35, y) for y in (-LINE_Y, LINE_Y)])
+marks = unary_union([chevron(LENGTH / 2 - 0.35 * SCALE, y) for y in (-LINE_Y, LINE_Y)])
 diagram = extrude(to_mm(diagram_2d), BAR_THICK)
 cut = extrude(to_mm(marks), CHEVRON_DEPTH + 0.05)
 cut.apply_translation([0, 0, (BAR_THICK - CHEVRON_DEPTH) * IN])
