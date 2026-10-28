@@ -28,7 +28,7 @@ BAR_WIDTH = 0.25
 BAR_THICK = 5 / 16
 LINE_Y = 0.95           # parallel line centers at y = +/-LINE_Y
 ANGLE_DEG = 55          # acute angle between transversal and parallel lines
-WEDGE_R = 1.5
+WEDGE_R = 0.75          # small enough that no two wedges ever collide
 WEDGE_THICK = 0.25      # a bit thinner than the bars so the lines stand proud
 CLEARANCE = 0.015       # gap between wedge and bar, per side
 CHEVRON_DEPTH = 0.04    # engraved ">" parallel marks
@@ -121,12 +121,19 @@ def canonical(poly, apex):
 acute_shape = canonical(*angles[("top", "above", "right")])
 obtuse_shape = canonical(*angles[("top", "above", "left")])
 
-# Sanity: every angle's wedge is congruent to one of the two shapes and none
-# overlaps a bar.
+# Sanity: every angle's wedge is congruent to one of the two shapes, overlaps
+# no bar, stays inside the diagram's footprint, and no two wedges collide (so
+# all eight angles can hold a wedge at once).
+footprint = box(-LENGTH / 2, -HEIGHT / 2, LENGTH / 2, HEIGHT / 2)
 for key, (poly, apex) in angles.items():
     ref = acute_shape if is_acute(key) else obtuse_shape
     assert abs(poly.area - ref.area) < 1e-6, key
     assert poly.intersection(diagram_2d).area < 1e-9, key
+    assert footprint.contains(poly), key
+keys = list(angles)
+for i, a in enumerate(keys):
+    for b in keys[i + 1:]:
+        assert angles[a][0].distance(angles[b][0]) > 0.1, (a, b)
 
 
 def wedge_mesh(shape):
@@ -148,15 +155,11 @@ wedge_mesh(obtuse_shape).export(OUT / "wedge_obtuse.stl")
 layout_pair(acute_shape).export(OUT / "wedges_acute_x2.stl")
 layout_pair(obtuse_shape).export(OUT / "wedges_obtuse_x2.stl")
 
-# Assembled preview: the acute pair as corresponding angles and the obtuse pair
-# as alternate exterior angles. Same-side interior angles are the only two spots
-# whose wedges overlap, and those are always different colors, so any pair of
-# congruent angles can be shown with both wedges in place at once.
+# Assembled preview: a same-side interior pair (top-below-right obtuse and
+# bottom-above-right acute), each with a congruent partner: corresponding for
+# the acute pair, alternate interior for the obtuse pair.
 show = [("top", "above", "right"), ("bottom", "above", "right"),
-        ("top", "above", "left"), ("bottom", "below", "right")]
-for i, a in enumerate(show):
-    for b in show[i + 1:]:
-        assert angles[a][0].intersection(angles[b][0]).area < 1e-9, (a, b)
+        ("top", "below", "right"), ("bottom", "above", "left")]
 parts = [diagram]
 for key in show:
     poly, _ = angles[key]
@@ -185,6 +188,8 @@ if __name__ == "__main__":
         if key not in show:
             plot_polygon(poly, ax=ax, add_points=False, facecolor="none",
                          edgecolor="#bbb", linestyle="--", linewidth=0.8)
+    plot_polygon(footprint, ax=ax, add_points=False, facecolor="none",
+                 edgecolor="#ddd", linewidth=0.8)
     ax.set_aspect("equal")
     ax.set_title(f"Transversal at {ANGLE_DEG}°: acute wedges (orange) {ANGLE_DEG}°, "
                  f"obtuse (blue) {180 - ANGLE_DEG}°\n(dashed = other spots a wedge fits; inches)")

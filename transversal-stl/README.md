@@ -11,8 +11,8 @@ alternate interior, alternate exterior, and vertical angles.
 | File | What it is | Size (in) |
 | --- | --- | --- |
 | `transversal_diagram.stl` | The lines, 1/4" wide bars, 5/16" tall, with an engraved ">" on each parallel line | 5 × 4 × 5/16 |
-| `wedges_acute_x2.stl` | Two 55° wedges, radius 1.5", ready to print in color A | 1/4" thick |
-| `wedges_obtuse_x2.stl` | Two 125° wedges, radius 1.5", ready to print in color B | 1/4" thick |
+| `wedges_acute_x2.stl` | Two 55° wedges, radius 3/4", ready to print in color A | 1/4" thick |
+| `wedges_obtuse_x2.stl` | Two 125° wedges, radius 3/4", ready to print in color B | 1/4" thick |
 | `wedge_acute.stl`, `wedge_obtuse.stl` | Single wedges, if you'd rather place copies yourself | |
 | `assembled_preview.stl` | Everything in place, just for looking at (don't print) | |
 
@@ -21,9 +21,9 @@ Everything prints flat with no supports. Wedges leave 0.015" (~0.4 mm) clearance
 against each bar; change `CLEARANCE` if yours come out tight or loose.
 
 The wedges lie on the table next to the diagram, a little thinner than the bars so
-the lines stand out. The only two spots whose wedges collide are same-side interior
-angles, and those are always different colors (supplementary), so any congruent
-pair can be shown with both wedges in place at once.
+the lines stand out. They stay inside the diagram's 5" × 4" footprint, and no two
+wedges ever collide (there's about 1/2" between the two same-side interior wedges),
+so wedges can sit in any combination of angles at once.
 
 To change the angle, sizes, or clearance, edit the constants at the top of
 `make_stl.py` and run it:
