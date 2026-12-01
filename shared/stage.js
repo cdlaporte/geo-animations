@@ -15,6 +15,9 @@ export function createStage({
   cameraPosition = [0, 9, 10],
   cameraTarget = [0, 0, 0],
   duration = 16,         // seconds for the Play button to run 0 -> 1
+  hint = `Scroll or drag the slider to play the animation.
+      Drag the scene to look around; pinch or Ctrl + scroll to zoom.`,
+  sliderLabel = 'Animation progress',
 }) {
   // ---------- DOM ----------
   document.body.classList.add('scene-page');
@@ -24,12 +27,11 @@ export function createStage({
       <a href="../">&larr; All animations</a>
       <h1>${title}</h1>
     </div>
-    <div class="hint">Scroll or drag the slider to play the animation.
-      Drag the scene to look around; pinch or Ctrl + scroll to zoom.</div>
+    <div class="hint">${hint}</div>
     <div class="caption"></div>
     <div class="controlbar">
       <button class="play" title="Play / pause (space)">&#9654;</button>
-      <input type="range" min="0" max="1000" value="0" aria-label="Animation progress">
+      <input type="range" min="0" max="1000" value="0" aria-label="${sliderLabel}">
       <button class="reset" title="Return to the starting camera view">Reset view</button>
     </div>
   `);
@@ -148,7 +150,9 @@ export function createStage({
   }, { passive: false });
 
   window.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLInputElement && e.key !== ' ') return;
+    // Leave typing alone: only the slider itself hands space to Play.
+    if (e.target instanceof HTMLInputElement && (e.key !== ' ' || e.target.type !== 'range')) return;
+    if (e.target instanceof HTMLButtonElement && !e.target.closest('.controlbar') && e.key === ' ') return;
     if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
     if (e.key === 'ArrowRight') { setPlaying(false); setTarget(target + 0.02); }
     if (e.key === 'ArrowLeft') { setPlaying(false); setTarget(target - 0.02); }
@@ -167,6 +171,7 @@ export function createStage({
 
   // ---------- Loop ----------
   let lastCaption = null;
+  let manualCaption = false;   // set once a page calls setCaption()
   const clock = new THREE.Clock();
 
   renderer.setAnimationLoop(() => {
@@ -186,7 +191,7 @@ export function createStage({
       let text = '';
       for (const c of captions) if (t >= c.at - 1e-6) text = c.text;
       if (t > 0.03) hintEl.style.display = 'none';
-      if (text !== lastCaption) {
+      if (!manualCaption && text !== lastCaption) {
         captionEl.innerHTML = `<span>${text}</span>`;
         lastCaption = text;
       }
@@ -208,5 +213,12 @@ export function createStage({
   // Exposed for automated checks / screenshots.
   window.__stage = { setT: (v) => setTarget(v, true) };
 
-  return { scene, camera, controls, renderer };
+  /** Replace the caption by hand (for pages that aren't a fixed timeline). */
+  function setCaption(html) {
+    manualCaption = true;
+    lastCaption = html;
+    captionEl.innerHTML = `<span>${html}</span>`;
+  }
+
+  return { scene, camera, controls, renderer, setCaption };
 }

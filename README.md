@@ -7,6 +7,7 @@ landing page, which links to each animation.
 | --- | --- |
 | [Side-Angle-Side](sas/) | A side, an angle, and a second side lock the third side in place: only one triangle. |
 | [Side-Side-Side](sss/) | Three hinged sides can only close up one way: only one triangle. |
+| [Special Right Triangles](special-right/) | 45°-45°-90° and 30°-60°-90°: type any side, then send it through a portal (× √2, ÷ √3, × 2, ...) to get the neighbouring side in simplest radical form. The slider rotates the triangle. |
 
 ## Using an animation
 
